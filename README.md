@@ -1,9 +1,5 @@
 <img width="1280" height="640" alt="banner" src="https://github.com/user-attachments/assets/bf7c30e1-d40c-46fe-b2c2-f17b807fa07d" />
 
-
-EvitaniaTrainer_Stats_GodDmg.py (Godmode + 999Qa Damage): makes your character take no damage (Godmode) and sets your attack damage to a very high value (999Qa).
-# Evitania Online Runtime Trainer
-
 Two small Python runtime scripts for **Evitania Online** (Windows, IL2CPP x64).
 
 - `EvitaniaTrainer_Stats_GodDmg.py` - Godmode + `999Qa` damage
