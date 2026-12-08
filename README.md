@@ -1,5 +1,8 @@
-<img width="1280" height="640" alt="Evitania Online Runtime Trainer banner" src="assets/banner.png" />
+<img width="1280" height="640" alt="banner" src="https://github.com/user-attachments/assets/bf7c30e1-d40c-46fe-b2c2-f17b807fa07d" />
+HOW IT WORKS
+ts_item_amount_20m.py : increases the amount you get from almost any material/item gain. It replaces the amount with 20,000,000. This can work when you chop trees, mine ore, kill monsters, or buy a stackable item from the shop. It does not work on the smelter.
 
+EvitaniaTrainer_Stats_GodDmg.py (Godmode + 999Qa Damage): makes your character take no damage (Godmode) and sets your attack damage to a very high value (999Qa).
 # Evitania Online Runtime Trainer
 
 Two small Python runtime scripts for **Evitania Online** (Windows, IL2CPP x64).
