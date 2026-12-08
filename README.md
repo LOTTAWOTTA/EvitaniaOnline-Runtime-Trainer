@@ -7,6 +7,12 @@ Two small Python runtime scripts for **Evitania Online** (Windows, IL2CPP x64).
 
 > **Warning**
 > Use at your own risk. These scripts patch game memory at runtime. Using them in online games may violate game rules or terms of service. You are responsible for any consequences. PATCH 0.324.1
+>
+> ## Screenshots
+
+| Godmode+Dmg | Item Amount 20M |
+|---|---|
+| <img width="1223" height="580" alt="{BC5303A7-8A9E-4FDB-BC40-EF49317F4D5A}" src="https://github.com/user-attachments/assets/380a2f09-db18-4a6e-8b40-a6e915e1d44d" />| <img width="431" height="246" alt="{60EAB45C-CB4C-4748-A381-B7C04EC0D8ED}" src="https://github.com/user-attachments/assets/a33ed459-ac05-4216-941e-c8407b5bd046" />|
 
 ## What this does
 
