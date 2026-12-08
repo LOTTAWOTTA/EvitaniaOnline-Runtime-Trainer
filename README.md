@@ -1,4 +1,5 @@
-<img width="1280" height="640" alt="banner" src="https://github.com/user-attachments/assets/bf7c30e1-d40c-46fe-b2c2-f17b807fa07d" />
+<img width="1280" height="640" alt="evitania-online-banner-pixel" src="https://github.com/user-attachments/assets/e2a996a5-e16a-4f00-94d2-92074a736f98" />
+
 
 Two small Python runtime scripts for **Evitania Online** (Windows, IL2CPP x64).
 
