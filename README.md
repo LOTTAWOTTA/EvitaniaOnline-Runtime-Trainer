@@ -109,9 +109,13 @@ Example:
 
 - `EvitaniaTrainer_Stats_GodDmg.py` - runtime Godmode + 999Qa damage
 - `ts_item_amount_20m.py` - runtime item amount patch (`20,000,000`)
-- `assets/banner.png` - repository banner image
+
 
 ## Disclaimer
 
 This project is for educational/research purposes.  
 No game assets or original game files are included.
+
+## Support
+
+If you'd like to support my work: https://www.donationalerts.com/r/lottawotta (USD / EUR / RUB)
