@@ -1,12 +1,12 @@
 <img width="1280" height="640" alt="banner" src="https://github.com/user-attachments/assets/bf7c30e1-d40c-46fe-b2c2-f17b807fa07d" />
-PATCH 0.324.1
+
 Two small Python runtime scripts for **Evitania Online** (Windows, IL2CPP x64).
 
 - `EvitaniaTrainer_Stats_GodDmg.py` - Godmode + `999Qa` damage
 - `ts_item_amount_20m.py` - Sets picked/added item amount to `20,000,000`
 
 > **Warning**
-> Use at your own risk. These scripts patch game memory at runtime. Using them in online games may violate game rules or terms of service. You are responsible for any consequences.
+> Use at your own risk. These scripts patch game memory at runtime. Using them in online games may violate game rules or terms of service. You are responsible for any consequences. PATCH 0.324.1
 
 ## What this does
 
