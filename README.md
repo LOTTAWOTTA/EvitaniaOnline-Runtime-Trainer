@@ -1,33 +1,30 @@
-<img width="1280" height="640" alt="evitania-online-banner-pixel" src="https://github.com/user-attachments/assets/e2a996a5-e16a-4f00-94d2-92074a736f98" />
+﻿<img width="1280" height="640" alt="Evitania Online Runtime Trainer banner" src="assets/banner.png" />
 
+# Evitania Online Runtime Trainer
 
 Two small Python runtime scripts for **Evitania Online** (Windows, IL2CPP x64).
 
+**Game version:** `0.400.0`
+
 - `EvitaniaTrainer_Stats_GodDmg.py` - Godmode + `999Qa` damage
-- `ts_item_amount_20m.py` - Sets picked/added item amount to `20,000,000`
+- `ts_item_amount_20m.py` - sets added item amount to `20,000,000`
 
 > **Warning**
-> Use at your own risk. These scripts patch game memory at runtime. Using them in online games may violate game rules or terms of service. You are responsible for any consequences. PATCH 0.324.1
->
-> ## Screenshots
-
-| Godmode+Dmg | Item Amount 20M |
-|---|---|
-| <img width="1223" height="580" alt="{BC5303A7-8A9E-4FDB-BC40-EF49317F4D5A}" src="https://github.com/user-attachments/assets/380a2f09-db18-4a6e-8b40-a6e915e1d44d" />| <img width="431" height="246" alt="{60EAB45C-CB4C-4748-A381-B7C04EC0D8ED}" src="https://github.com/user-attachments/assets/a33ed459-ac05-4216-941e-c8407b5bd046" />|
+> Use at your own risk. These scripts patch game memory at runtime. Using them in online games may violate game rules or terms of service. You are responsible for any consequences.
 
 ## What this does
 
 ### `EvitaniaTrainer_Stats_GodDmg.py`
 
-Applies runtime memory patches after the game is running:
+After the game is running, the script patches memory of the running process:
 
-- **Godmode**: patches `PlayerCharacter.TakeDamage` so incoming damage is set to `0` (the method still runs, which helps avoid breaking game logic).
-- **Damage `999Qa`**: patches attack damage getters to return a very high value (`999e15` float):
-  - `FlatAttack.GetDamage`
+- **Godmode**: patches `PlayerCharacter.TakeDamage` so incoming damage becomes `0`.
+- **Damage `999Qa`**: patches attack damage calculation to return a very high value (`999e15`):
   - `MagicAttack.GetDamage`
   - `PhysicalAttack.GetDamage`
   - `RealmAttack.GetDamage`
   - `EasterAttack.GetDamage`
+  - `AttackSpec.ctor` value patch (covers spec-created attacks, including Flat/Percent)
 
 ### `ts_item_amount_20m.py`
 
@@ -40,38 +37,50 @@ Patches `PlayerInventoryService.ForceAdd(ItemDetail itemDetail)` at runtime:
 
 - **No game files are modified.**
 - **Do not paste anything into game files.**
-- The scripts only patch the **running game process memory**.
+- The scripts patch only the **running game process memory**.
 - Patches are temporary and disappear when the game closes.
-- Scripts are version-sensitive (hardcoded RVAs for a specific `GameAssembly.dll` build). If bytes do not match, the script will stop and show a mismatch.
-- If the game updates, offsets may need to be updated.
+- Scripts are version-sensitive (hardcoded offsets/bytes for **Evitania Online 0.400.0**). If the game updates, the script may show a bytes mismatch and will not patch.
+- Run the script **after every game restart**.
 
 ## Requirements
 
-- Windows
-- Python 3.10+ (recommended)
-- Evitania Online installed and runnable
-- Ability to run Python scripts on your PC
+- Windows 10/11 x64
+- Evitania Online `0.400.0`
+- Python 3.10+ (64-bit recommended) installed on the PC
+- No third-party Python packages required (`pymem` is **not** needed)
 
-No third-party Python packages are required (standard library only).
+### How to install Python (if needed)
+
+1. Download Python from https://www.python.org/downloads/windows/
+2. Run the installer.
+3. Enable **"Add python.exe to PATH"**.
+4. Finish installation.
+5. Open Command Prompt and check:
+
+```bat
+python --version
+```
 
 ## How to use
 
 ### 1. Start the game
 
-Launch **Evitania Online** and wait until you are in-game (or at least the game process/module is loaded).
+Launch **Evitania Online** and wait until your character is loaded in-game.
 
-### 2. Run a script
+### 2. Run the script
 
-Open PowerShell / Command Prompt in this folder and run one of the scripts:
+Open Command Prompt or PowerShell in the folder with the scripts.
 
-```powershell
-python .\EvitaniaTrainer_Stats_GodDmg.py
+For Godmode + 999Qa damage:
+
+```bat
+python EvitaniaTrainer_Stats_GodDmg.py
 ```
 
-or
+For item amount 20,000,000:
 
-```powershell
-python .\ts_item_amount_20m.py
+```bat
+python ts_item_amount_20m.py
 ```
 
 ### 3. Wait for confirmation
@@ -82,47 +91,55 @@ The script will:
 - find `GameAssembly.dll`
 - verify expected bytes
 - apply patches
-- print status (`OK` / `already patched` / mismatch)
+- print `[OK]` / `[FAIL]` status
 
-Example:
+If everything is OK, you can close the script window after it finishes.
 
-```text
-[*] Evitania Trainer (new) - Godmode + 999Qa damage
-[*] Waiting for EvitaniaOnline.exe ...
-[+] PID: 12345
-[+] GameAssembly.dll base: 0x7FFC...
-[+] ...
-[+] All patches applied.
-[*] Done. You can close this window.
+## Recommended run method (Windows)
+
+Create a `.bat` file next to the script (optional):
+
+`EvitaniaTrainer_Stats_GodDmg.bat`
+
+```bat
+@echo off
+setlocal
+cd /d "%~dp0"
+python -B "%~dp0EvitaniaTrainer_Stats_GodDmg.py"
+pause
 ```
+
+Run it as Administrator (right click -> **Run as administrator**) if you get access/memory errors.
 
 ## Troubleshooting
 
-- **`bytes mismatch (game version differs?)`**  
-  The game version does not match the offsets/bytes expected by the script. Do not force-patch. Update RVAs/bytes for your game build.
+- **`ModuleNotFoundError: No module named 'pymem'`**  
+  You are running an old version of the script. Use the current version from this repository (no `pymem` required).
 
-- **Access denied / cannot read or write process memory**  
-  Try running the terminal as Administrator. Also make sure antivirus is not blocking the script.
+- **`[FAIL] ... prolog mismatch` / `Unexpected bytes at ...`**  
+  Your game version does not match `0.400.0` (or the script is already patched / differs). Restart the game and make sure the game version is `0.400.0`.
+
+- **`Process not found`**  
+  Start Evitania Online first.
+
+- **`OpenProcess failed` / access denied / write error**  
+  Run Command Prompt / `.bat` as Administrator. Close antivirus blocking if it interferes.
 
 - **Nothing changes in game**  
-  - Make sure the script printed `All patches applied`.
-  - Restart the game and run the script again.
-  - For damage, test in a normal combat context (some modes may use different logic).
+  - Make sure all lines are `[OK]`.
+  - Fully restart the game and run the script again.
+  - Apply the script after loading into the game world.
 
-- **Game behavior becomes unstable**  
-  Close the game and restart it (memory patches are not permanent).
+- **Game updated**  
+  After a game update, offsets/bytes must be updated for the new version.
 
 ## Files
 
-- `EvitaniaTrainer_Stats_GodDmg.py` - runtime Godmode + 999Qa damage
-- `ts_item_amount_20m.py` - runtime item amount patch (`20,000,000`)
-
+- `EvitaniaTrainer_Stats_GodDmg.py` - runtime Godmode + 999Qa damage (ver 0.400.0)
+- `ts_item_amount_20m.py` - runtime item amount patch (`20,000,000`, ver 0.400.0)
+- `assets/banner.png` - repository banner image
 
 ## Disclaimer
 
 This project is for educational/research purposes.  
 No game assets or original game files are included.
-
-## Support
-
-If you'd like to support my work: https://www.donationalerts.com/r/lottawotta (USD / EUR / RUB)
