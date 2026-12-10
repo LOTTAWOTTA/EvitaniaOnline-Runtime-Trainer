@@ -1,4 +1,5 @@
-﻿<img width="1280" height="640" alt="Evitania Online Runtime Trainer banner" src="assets/banner.png" />
+﻿<img width="1280" height="640" alt="banner" src="https://github.com/user-attachments/assets/1ffb7aa9-0105-454a-a665-4db10810c520" />
+
 
 # Evitania Online Runtime Trainer
 
