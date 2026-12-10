@@ -1,10 +1,11 @@
-﻿<img width="1280" height="640" alt="Evitania Online Runtime Trainer banner" src="assets/banner.png" />
+﻿<img width="1280" height="640" alt="banner" src="https://github.com/user-attachments/assets/e9d27392-9378-4f2a-8986-75191049eb6e" />
+
 
 # Evitania Online Runtime Trainer
 
 Two small Python runtime scripts for **Evitania Online** (Windows, IL2CPP x64).
 
-**Game version:** `0.400.0`
+**Game version:** `0.400.0` December 10, 2026
 
 - `EvitaniaTrainer_Stats_GodDmg.py` - Godmode + `999Qa` damage
 - `ts_item_amount_20m.py` - sets added item amount to `20,000,000`
