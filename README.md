@@ -22,10 +22,14 @@ After the game is running, the script patches memory of the running process:
 
 - **Godmode**: incoming damage becomes `0`.
 - **Damage `999Qa`**: attack damage becomes a very high value.
+<img width="1223" height="580" alt="{BC5303A7-8A9E-4FDB-BC40-EF49317F4D5A}" src="https://github.com/user-attachments/assets/33206e1f-80e2-488c-b6c8-26690ec55580" />
+Ver 0.324.1 MAX tower level
 
 ### `ts_item_amount_20m.py`
 
 - When you receive/add items in amount `1..1000`, the amount becomes `20,000,000`.
+ <img width="437" height="332" alt="{6F21DFEF-4609-432A-A4FB-34AE1418E2FC}" src="https://github.com/user-attachments/assets/9e22377e-a238-4797-8d1f-d7204e5fddb3" />
+
 
 ## Important
 
